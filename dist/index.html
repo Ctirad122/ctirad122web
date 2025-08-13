@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bubbles Profile Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .text-content {
+      text-align: center;
+      max-width: 300px;
+      width: 100%;
+    }
+
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255, 255, 255, 0.6);
+      margin-bottom: 10px;
+    }
+
+    .name {
+      font-size: 48px;
+      margin: 0 0 20px 0;
+      color: white;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-links a {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      text-decoration: none;
+      padding: 12px 0;
+      border-radius: 10px;
+      font-size: 28px;
+      transition: background 0.3s ease;
+      width: 100%;
+      display: block;
+    }
+
+    .social-links a:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="text-container">
+<div class="text-content">
+  <!-- Add profile image above the name -->
+  <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
+  <h1 class="name">Ctirad12</h1>
+  <div class="social-links">
+    <a href="https://instagram.com/ctirad122" target="_blank">Instagram</a>
+    <a href="https://youtube.com/@ctirados12" target="_blank">YouTube</a>
+    <a href="https://github.com/Ctirad122" target="_blank">GitHub</a>
+    <a href="mailto:ctirad122@gmail.com">E-mail</a>
+  </div>
+</div>
+  </div>
+
+  <div class="gradient-bg">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  
+                                                          0 1 0 0 0  
+                                                          0 0 1 0 0  
+                                                          0 0 0 18 -8" result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="gradients-container">
+      <div class="g1"></div>
+      <div class="g2"></div>
+      <div class="g3"></div>
+      <div class="g4"></div>
+      <div class="g5"></div>
+      <div class="interactive"></div>
+    </div>
+  </div>
+
+  <script>
+    const interBubble = document.querySelector(".interactive");
+    let curX = 0, curY = 0, targetX = 0, targetY = 0;
+
+    document.addEventListener("mousemove", e => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    });
+
+    function animate() {
+      curX += (targetX - curX) / 10;
+      curY += (targetY - curY) / 10;
+      interBubble.style.transform = `translate(${curX}px, ${curY}px)`;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
